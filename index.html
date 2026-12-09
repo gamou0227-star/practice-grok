@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#1a2f28" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2f28'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='%23c4a35a' font-family='serif'%3EI%3C/text%3E%3C/svg%3E" />
   <title>IKEMEN — 自撮りをイケメン風に</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,7 +65,7 @@
       width: min(100%, 440px);
       margin: 0 auto;
       min-height: 100dvh;
-      padding: 28px 20px calc(28px + var(--safe-bottom));
+      padding: 20px 18px calc(20px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
     }
@@ -72,7 +73,7 @@
     .brand {
       font-family: "Shippori Mincho", serif;
       font-weight: 700;
-      font-size: clamp(2.6rem, 11vw, 3.4rem);
+      font-size: clamp(2.2rem, 10vw, 3.2rem);
       letter-spacing: 0.08em;
       line-height: 1;
       color: var(--forest);
@@ -81,9 +82,9 @@
 
     .brand span {
       display: block;
-      margin-top: 10px;
+      margin-top: 8px;
       font-family: "Zen Kaku Gothic New", sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.22em;
       color: var(--moss);
@@ -91,8 +92,8 @@
     }
 
     .lead {
-      margin-top: 18px;
-      font-size: 1.02rem;
+      margin-top: 14px;
+      font-size: 0.98rem;
       font-weight: 500;
       color: var(--ink);
       max-width: 18em;
@@ -100,24 +101,24 @@
     }
 
     .sub {
-      margin-top: 8px;
-      font-size: 0.9rem;
+      margin-top: 6px;
+      font-size: 0.84rem;
       color: rgba(20, 36, 31, 0.68);
       animation: rise 0.8s ease 0.14s both;
     }
 
     .stage {
-      margin-top: 28px;
+      margin-top: 20px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
       animation: rise 0.9s ease 0.2s both;
     }
 
     .upload-zone {
       position: relative;
-      min-height: 320px;
+      min-height: min(52vh, 300px);
       border: 1.5px dashed rgba(47, 90, 72, 0.35);
       border-radius: var(--radius);
       background:
@@ -197,7 +198,9 @@
       background: var(--ink);
       box-shadow: var(--shadow);
       aspect-ratio: 3 / 4;
-      max-height: min(62vh, 560px);
+      max-height: min(46vh, 420px);
+      width: min(100%, calc(min(46vh, 420px) * 0.75));
+      margin-inline: auto;
     }
 
     .photo-frame canvas {
@@ -225,8 +228,9 @@
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding: 4px 2px 0;
+      gap: 12px;
+      padding: 2px 2px 0;
+      flex-shrink: 0;
     }
 
     .slider-row {
@@ -338,11 +342,32 @@
     }
 
     .footer-note {
-      margin-top: 22px;
+      margin-top: 16px;
       text-align: center;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: rgba(20, 36, 31, 0.45);
       letter-spacing: 0.04em;
+    }
+
+    /* Keep action buttons reachable on short mobile viewports */
+    @media (max-height: 760px) {
+      .photo-frame {
+        max-height: min(38vh, 340px);
+        width: min(100%, calc(min(38vh, 340px) * 0.75));
+      }
+
+      .upload-zone {
+        min-height: min(42vh, 240px);
+        padding: 20px 16px;
+      }
+
+      .lead {
+        margin-top: 10px;
+      }
+
+      .sub {
+        display: none;
+      }
     }
 
     .hidden {
